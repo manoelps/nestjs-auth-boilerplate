@@ -1,0 +1,32 @@
+services:
+  database:
+    container_name: postgres-nestjs-auth
+    image: postgres:16
+    restart: always
+
+    ports:
+      - '5431:5432'
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - nestjs-auth
+
+  # adminer:
+  #   image: adminer
+  #   restart: always
+  #   ports:
+  #     - 8080:8080
+
+volumes:
+  postgres_data:
+
+networks:
+  nestjs-auth:
+    driver: bridge
